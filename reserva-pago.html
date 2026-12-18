@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datos y pago · Reserva de entradas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="pago">
+  <div class="pagina">
+    <div id="nav-compra" data-paso="4"></div>
+
+    <main class="contenido">
+      <div class="paso-actual">
+        <form class="paso-columna" id="form-pago" novalidate>
+          <a class="boton boton--outline boton--lg volver-movil" href="reserva-entradas.html">Volver</a>
+          <div class="progreso-movil">
+            <div class="progreso-movil__fila"><span class="t-small t-mayus c-sec">Paso 4 de 4</span></div>
+            <p class="t-lead">Datos y pago</p>
+            <div class="progreso-movil__barra" aria-hidden="true"><span class="is-hecho"></span><span class="is-hecho"></span><span class="is-hecho"></span><span class="is-actual"></span></div>
+          </div>
+
+          <!-- 05b · Pago rechazado -->
+          <div class="aviso aviso--error" id="aviso-rechazo" role="alert" hidden>
+            <img src="assets/icons/error.svg" width="20" height="20" alt="">
+            <div class="aviso__contenido">
+              <p class="t-large">No se ha podido completar el pago</p>
+              <p class="t-p">No se ha hecho ningún cargo. Tus entradas siguen reservadas para ti durante 15 minutos.</p>
+              <div class="aviso__acciones">
+                <button class="boton boton--primario boton--sm" type="button" id="reintentar">Reintentar</button>
+                <button class="boton boton--ghost boton--sm" type="button" id="cambiar-metodo">Cambiar método de pago</button>
+              </div>
+            </div>
+          </div>
+
+          <h1 class="t-h4 paso-titulo">Tus datos y el pago</h1>
+          <p class="t-p c-sec">Te enviaremos la entrada a este email.<span class="nota-pago-escritorio"> No hace falta un nombre por cada entrada.</span></p>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="nombre">Nombre y apellidos</label>
+            <div class="campo__entrada">
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="nombre-error">
+              <img class="campo__icono" src="assets/icons/ok.svg" width="20" height="20" alt="">
+            </div>
+            <p class="campo__mensaje mensaje-error" id="nombre-error"><span class="mensaje-error__icono" aria-hidden="true">!</span><span></span></p>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="email">Email</label>
+            <div class="campo__entrada">
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+              <img class="campo__icono" src="assets/icons/ok.svg" width="20" height="20" alt="">
+            </div>
+            <p class="campo__mensaje mensaje-error" id="email-error"><span class="mensaje-error__icono" aria-hidden="true">!</span><span></span></p>
+          </div>
+
+          <fieldset class="opciones opciones--juntas" style="border:0;margin:0;padding:0">
+            <legend class="t-large" style="padding:0;margin-bottom:24px">Método de pago</legend>
+            <div class="pago" id="pago-tarjeta">
+              <label class="opcion">
+                <input type="radio" name="metodo" value="tarjeta" aria-describedby="error-tarjeta">
+                <span class="opcion__selector" aria-hidden="true"></span>
+                <span class="opcion__texto"><span class="t-p">Tarjeta</span><span class="t-muted c-sec">Visa, Mastercard o American Express</span></span>
+                <span class="marcas" aria-hidden="true"><span class="marca-pago">VISA</span><span class="marca-pago">MC</span><span class="marca-pago">AMEX</span></span>
+              </label>
+              <p class="mensaje-error" id="error-tarjeta" hidden><span class="mensaje-error__icono" aria-hidden="true">!</span><span>El banco ha rechazado el pago. No se ha hecho ningún cargo: prueba otra tarjeta u otro método.</span></p>
+            </div>
+            <div class="pago">
+              <label class="opcion">
+                <input type="radio" name="metodo" value="bizum">
+                <span class="opcion__selector" aria-hidden="true"></span>
+                <span class="opcion__texto"><span class="t-p">Bizum</span><span class="t-muted c-sec">Con tu número de móvil</span></span>
+              </label>
+            </div>
+            <div class="pago">
+              <label class="opcion">
+                <input type="radio" name="metodo" value="wallet">
+                <span class="opcion__selector" aria-hidden="true"></span>
+                <span class="opcion__texto"><span class="t-p">Apple Pay o Google Pay</span><span class="t-muted c-sec">Desde la cartera de tu móvil</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p class="t-muted c-sec">Escribirás los datos de la tarjeta en la pasarela segura de tu banco: la plataforma no los ve ni los guarda. Puedes cancelar gratis hasta 24 h antes de la visita.</p>
+
+          <div class="acciones acciones--paso">
+            <a class="boton boton--outline" href="reserva-entradas.html">Volver</a>
+            <button class="boton boton--primario" type="submit">Pagar <span data-estado="total">10 €</span></button>
+          </div>
+
+          <div class="reserva-condensada">
+            <span class="t-muted c-sec">Total</span>
+            <span class="reserva-condensada__total t-large" data-estado="total">10 €</span>
+            <button class="boton boton--primario" type="button" id="pagar-movil">Pagar</button>
+          </div>
+        </form>
+
+        <aside class="resumen" aria-label="Resumen de la reserva">
+          <div class="resumen__cabecera">
+            <h2 class="t-large">Ciudades invisibles</h2>
+            <span class="badge badge--info">Iniciada</span>
+          </div>
+          <p class="fila-dato"><span>Fecha</span><span class="t-p" data-estado="fecha">Dom 14 jun 2026 · 11:00</span></p>
+          <p class="fila-dato"><span>Entradas</span><span class="t-p" data-estado="entradasPrecio">2 × Reducida (5 €)</span></p>
+          <p class="fila-dato"><span>A nombre de</span><span class="t-p" data-estado="nombre">Lucía López</span></p>
+          <hr class="separador">
+          <p class="fila-dato"><span>Total</span><span class="t-large" data-estado="total">10 €</span></p>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

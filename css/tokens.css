@@ -1,0 +1,79 @@
+/* Tokens semánticos de la colección «Tokens» (Figma · Fundamentals).
+   Nombrados por uso y en español. El amarillo (Marca/principal) nunca
+   se usa como color de texto sobre blanco. */
+:root {
+  /* Texto */
+  --texto-principal: #121212;
+  --texto-secundario: #737373;
+  --texto-sobre-color: #ffffff;
+
+  /* Superficie */
+  --superficie-pagina: #ffffff;
+  --superficie-lienzo: #f7f7f7;
+  --superficie-apagada: #e8e8e8;
+  --superficie-tarjeta: #ffffff;
+  --superficie-invertida: #121212;
+
+  /* Borde */
+  --borde-sutil: #dedede;
+  --borde-contenido: #e8e8e8;
+  --borde-marca: #eded00;
+
+  /* Marca */
+  --marca-principal: #eded00;
+  --marca-suave: #fcfcc2;
+
+  /* Selección */
+  --seleccion-fondo: #fcfcc2;
+  --seleccion-borde: #c4c400;
+
+  /* Estado */
+  --estado-info: #1f47b2;
+  --estado-error: #b92323;
+  --estado-error-suave: #fbd5d5;
+  --estado-exito: #176a37;
+  --estado-exito-suave: #d3f3dd;
+
+  /* Acciones (botones) */
+  --accion-primaria: #171717;
+  --accion-primaria-texto: #fafafa;
+  --accion-secundaria: #f5f5f5;
+  --accion-secundaria-texto: #0a0a0a;
+  --accion-borde: #e5e5e5;
+  --accion-texto: #0a0a0a;
+
+  /* Espaciado */
+  --xxs: 4px;
+  --xs: 8px;
+  --s: 12px;
+  --m: 16px;
+  --l: 24px;
+  --xl: 32px;
+  --xxl: 40px;
+  --3xl: 48px;
+  --4xl: 64px;
+  --5xl: 96px;
+
+  /* Radios */
+  --radio: 2px;
+  --radio-sm: 6px;
+  --radio-lg: 10px;
+  --radio-xl: 14px;
+
+  /* Tipografía */
+  --fuente: "Hanken Grotesk", system-ui, sans-serif;
+  --fuente-boton: "Inter", system-ui, sans-serif;
+  --t-logo: 24px;
+  --t-h2: 48px;
+  --t-h4: 24px;
+  --t-large: 20px;
+  --t-lead: 16px;
+  --t-p: 14px;
+  --t-small: 12px;
+  --t-muted: 12px;
+  --t-badge: 11px;
+  --t-caption: 11px;
+
+  /* Movimiento */
+  --fundido: 200ms ease-out;
+}

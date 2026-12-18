@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exposiciones · Descubre y reserva</title>
+  <meta name="description" content="Exposiciones que puedes visitar hoy y las que llegan pronto en galerías, museos y espacios de Madrid.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="portada">
+  <div class="pagina">
+    <div id="cabecera" data-actual="exposiciones"></div>
+
+    <main class="contenido">
+      <div class="encabezado">
+        <h1 class="t-h2">Exposiciones</h1>
+        <p class="encabezado__entradilla">Lo que puedes visitar hoy y lo que llega pronto en galerías, museos y espacios de Madrid. Elige una, mira sus obras y reserva tu entrada sin salir de casa.</p>
+      </div>
+
+      <!-- Barra de filtros (móvil) -->
+      <div class="barra-filtros">
+        <button class="boton-filtros" type="button" id="boton-filtros" aria-expanded="false" aria-controls="filtros-movil">
+          <img src="assets/icons/filtros.svg" width="20" height="20" alt="">
+          Filtros <span class="contador" id="contador-filtros">3</span>
+        </button>
+        <div id="barra-etiquetas" style="display:flex;gap:8px"></div>
+      </div>
+
+      <div class="filtros-y-resultados">
+        <!-- Filtros (panel de escritorio, 280) -->
+        <aside class="filtros" id="filtros" aria-label="Filtrar exposiciones">
+          <div class="filtros__cabecera">
+            <h2 class="filtros__titulo t-large">Filtrar exposiciones</h2>
+            <button class="boton boton--ghost boton--sm" type="button" data-borrar-todo>Borrar todo</button>
+          </div>
+          <div class="filtros__cuerpo">
+            <div class="filtros__activos" id="filtros-activos"></div>
+            <div class="filtros__secciones">
+
+              <section class="filtro-seccion">
+                <button class="filtro-seccion__cabecera" type="button" aria-expanded="false" aria-controls="sec-orden">
+                  <span class="filtro-seccion__textos">
+                    <span class="t-lead">Ordenar por</span>
+                    <span class="filtro-seccion__resumen"></span>
+                  </span>
+                  <span class="contador"></span>
+                  <img class="filtro-seccion__chevron" src="assets/icons/chevron-down.svg" width="20" height="20" alt="">
+                </button>
+                <div class="filtro-seccion__acordeon" id="sec-orden" hidden>
+                  <label class="casilla"><input type="radio" name="orden" id="orden-precio" value="precio" data-etiqueta="Precio: de menor a mayor" checked><span class="casilla__caja"></span><span class="casilla__etiqueta">Precio: de menor a mayor</span></label>
+                  <label class="casilla"><input type="radio" name="orden" id="orden-cierre" value="cierre" data-etiqueta="Cierre: las que acaban antes"><span class="casilla__caja"></span><span class="casilla__etiqueta">Cierre: las que acaban antes</span></label>
+                  <label class="casilla"><input type="radio" name="orden" id="orden-recientes" value="recientes" data-etiqueta="Más recientes"><span class="casilla__caja"></span><span class="casilla__etiqueta">Más recientes</span></label>
+                </div>
+              </section>
+
+              <section class="filtro-seccion">
+                <button class="filtro-seccion__cabecera" type="button" aria-expanded="false" aria-controls="sec-disponibilidad">
+                  <span class="filtro-seccion__textos">
+                    <span class="t-lead">Disponibilidad</span>
+                    <span class="filtro-seccion__resumen"></span>
+                  </span>
+                  <span class="contador"></span>
+                  <img class="filtro-seccion__chevron" src="assets/icons/chevron-down.svg" width="20" height="20" alt="">
+                </button>
+                <div class="filtro-seccion__acordeon" id="sec-disponibilidad" hidden>
+                  <label class="casilla"><input type="checkbox" name="disponibilidad" id="f-ahora" value="ahora" data-etiqueta="Ahora" checked><span class="casilla__caja"></span><span class="casilla__etiqueta">Ahora</span><span class="casilla__contador">(3)</span></label>
+                  <label class="casilla"><input type="checkbox" name="disponibilidad" id="f-proximamente" value="proximamente" data-etiqueta="Próximamente" checked><span class="casilla__caja"></span><span class="casilla__etiqueta">Próximamente</span><span class="casilla__contador">(2)</span></label>
+                </div>
+              </section>
+
+              <section class="filtro-seccion">
+                <button class="filtro-seccion__cabecera" type="button" aria-expanded="true" aria-controls="sec-ciudad">
+                  <span class="filtro-seccion__textos">
+                    <span class="t-lead">Ciudad</span>
+                    <span class="filtro-seccion__resumen"></span>
+                  </span>
+                  <span class="contador"></span>
+                  <img class="filtro-seccion__chevron" src="assets/icons/chevron-down.svg" width="20" height="20" alt="">
+                </button>
+                <div class="filtro-seccion__acordeon" id="sec-ciudad">
+                  <label class="casilla"><input type="checkbox" name="ciudad" id="f-madrid" value="Madrid" data-etiqueta="Madrid" checked><span class="casilla__caja"></span><span class="casilla__etiqueta">Madrid</span><span class="casilla__contador">(5)</span></label>
+                  <label class="casilla"><input type="checkbox" name="ciudad" id="f-barcelona" value="Barcelona" data-etiqueta="Barcelona"><span class="casilla__caja"></span><span class="casilla__etiqueta">Barcelona</span><span class="casilla__contador">(2)</span></label>
+                  <label class="casilla"><input type="checkbox" name="ciudad" id="f-valencia" value="Valencia" data-etiqueta="Valencia"><span class="casilla__caja"></span><span class="casilla__etiqueta">Valencia</span><span class="casilla__contador">(1)</span></label>
+                  <label class="casilla"><input type="checkbox" name="ciudad" id="f-bilbao" value="Bilbao" data-etiqueta="Bilbao"><span class="casilla__caja"></span><span class="casilla__etiqueta">Bilbao</span><span class="casilla__contador">(1)</span></label>
+                  <label class="casilla"><input type="checkbox" name="ciudad" id="f-sevilla" value="Sevilla" data-etiqueta="Sevilla"><span class="casilla__caja"></span><span class="casilla__etiqueta">Sevilla</span><span class="casilla__contador">(1)</span></label>
+                </div>
+              </section>
+
+              <section class="filtro-seccion">
+                <button class="filtro-seccion__cabecera" type="button" aria-expanded="false" aria-controls="sec-tipo">
+                  <span class="filtro-seccion__textos">
+                    <span class="t-lead">Tipo de obra</span>
+                    <span class="filtro-seccion__resumen"></span>
+                  </span>
+                  <span class="contador"></span>
+                  <img class="filtro-seccion__chevron" src="assets/icons/chevron-down.svg" width="20" height="20" alt="">
+                </button>
+                <div class="filtro-seccion__acordeon" id="sec-tipo" hidden>
+                  <label class="casilla"><input type="checkbox" name="tipo" id="f-fotografia" value="Fotografía" data-etiqueta="Fotografía"><span class="casilla__caja"></span><span class="casilla__etiqueta">Fotografía</span><span class="casilla__contador">(2)</span></label>
+                  <label class="casilla"><input type="checkbox" name="tipo" id="f-urbano" value="Arte urbano" data-etiqueta="Arte urbano"><span class="casilla__caja"></span><span class="casilla__etiqueta">Arte urbano</span><span class="casilla__contador">(1)</span></label>
+                  <label class="casilla"><input type="checkbox" name="tipo" id="f-instalacion" value="Instalación" data-etiqueta="Instalación"><span class="casilla__caja"></span><span class="casilla__etiqueta">Instalación</span><span class="casilla__contador">(1)</span></label>
+                  <label class="casilla"><input type="checkbox" name="tipo" id="f-digital" value="Arte digital" data-etiqueta="Arte digital"><span class="casilla__caja"></span><span class="casilla__etiqueta">Arte digital</span><span class="casilla__contador">(1)</span></label>
+                </div>
+              </section>
+
+              <section class="filtro-seccion">
+                <button class="filtro-seccion__cabecera" type="button" aria-expanded="false" aria-controls="sec-precio">
+                  <span class="filtro-seccion__textos">
+                    <span class="t-lead">Precio</span>
+                    <span class="filtro-seccion__resumen"></span>
+                  </span>
+                  <span class="contador"></span>
+                  <img class="filtro-seccion__chevron" src="assets/icons/chevron-down.svg" width="20" height="20" alt="">
+                </button>
+                <div class="filtro-seccion__acordeon" id="sec-precio" hidden>
+                  <label class="casilla"><input type="checkbox" name="precio" id="f-gratis" value="gratis" data-etiqueta="Gratis"><span class="casilla__caja"></span><span class="casilla__etiqueta">Gratis</span><span class="casilla__contador">(0)</span></label>
+                  <label class="casilla"><input type="checkbox" name="precio" id="f-hasta10" value="hasta10" data-etiqueta="Hasta 10 €"><span class="casilla__caja"></span><span class="casilla__etiqueta">Hasta 10 €</span><span class="casilla__contador">(5)</span></label>
+                  <label class="casilla"><input type="checkbox" name="precio" id="f-mas10" value="mas10" data-etiqueta="Más de 10 €"><span class="casilla__caja"></span><span class="casilla__etiqueta">Más de 10 €</span><span class="casilla__contador">(0)</span></label>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </aside>
+
+        <!-- Resultados -->
+        <section class="resultados" aria-label="Resultados">
+          <div class="resultados__resumen">
+            <p class="t-lead" id="numero-resultados" aria-live="polite">5 exposiciones en Madrid</p>
+            <p class="t-muted c-sec" id="texto-orden">Ordenado por precio: de menor a mayor</p>
+          </div>
+
+          <div class="listado">
+            <section class="grupo" aria-labelledby="g-ahora">
+              <div class="grupo__cabecera">
+                <h2 class="t-h4" id="g-ahora">Ahora</h2>
+                <p class="t-p c-sec grupo__numero">3 exposiciones</p>
+              </div>
+              <div class="rejilla">
+                <article class="expo" data-grupo="ahora" data-ciudad="Madrid" data-tipo="Fotografía" data-precio="hasta10">
+                  <a class="expo__imagen relleno" href="exposicion.html" tabindex="-1" aria-hidden="true">Imagen de portada</a>
+                  <div class="expo__contenido">
+                    <div class="expo__meta"><span class="badge badge--marca">Abierta</span><span class="expo__tipo">Fotografía</span></div>
+                    <h3 class="expo__titulo t-large"><a href="exposicion.html">Ciudades invisibles</a></h3>
+                    <div class="expo__datos">
+                      <button class="expo__fechas" type="button" aria-expanded="true">12 mar – 30 jun 2026</button>
+                      <p class="expo__sede t-p">Galería Central · Madrid</p>
+                    </div>
+                    <p class="expo__planifica"><span>Hoy 10:00 – 20:00</span><span class="sep" aria-hidden="true">·</span><span>Desde 8 €</span></p>
+                    <div class="expo__acciones">
+                      <a class="boton boton--primario boton--bloque" href="reserva-fecha.html">Reservar entrada</a>
+                      <a class="boton boton--secundario boton--bloque" href="exposicion.html">Saber más</a>
+                    </div>
+                  </div>
+                </article>
+                <article class="expo" data-grupo="ahora" data-ciudad="Madrid" data-tipo="Arte urbano" data-precio="hasta10">
+                  <a class="expo__imagen relleno" href="exposicion.html" tabindex="-1" aria-hidden="true">Imagen de portada</a>
+                  <div class="expo__contenido">
+                    <div class="expo__meta"><span class="badge badge--marca">Abierta</span><span class="expo__tipo">Arte urbano</span></div>
+                    <h3 class="expo__titulo t-large"><a href="exposicion.html">Muros que hablan</a></h3>
+                    <div class="expo__datos">
+                      <button class="expo__fechas" type="button" aria-expanded="true">2 abr – 20 jul 2026</button>
+                      <p class="expo__sede t-p">Nave Norte · Madrid</p>
+                    </div>
+                    <p class="expo__planifica"><span>Hoy 10:00 – 20:00</span><span class="sep" aria-hidden="true">·</span><span>Desde 8 €</span></p>
+                    <div class="expo__acciones">
+                      <a class="boton boton--primario boton--bloque" href="reserva-fecha.html">Reservar entrada</a>
+                      <a class="boton boton--secundario boton--bloque" href="exposicion.html">Saber más</a>
+                    </div>
+                  </div>
+                </article>
+                <article class="expo" data-grupo="ahora" data-ciudad="Madrid" data-tipo="Instalación" data-precio="hasta10">
+                  <a class="expo__imagen relleno" href="exposicion.html" tabindex="-1" aria-hidden="true">Imagen de portada</a>
+                  <div class="expo__contenido">
+                    <div class="expo__meta"><span class="badge badge--marca">Abierta</span><span class="expo__tipo">Instalación</span></div>
+                    <h3 class="expo__titulo t-large"><a href="exposicion.html">Luz de neón</a></h3>
+                    <div class="expo__datos">
+                      <button class="expo__fechas" type="button" aria-expanded="true">15 abr – 31 ago 2026</button>
+                      <p class="expo__sede t-p">Galería Central · Madrid</p>
+                    </div>
+                    <p class="expo__planifica"><span>Hoy 10:00 – 20:00</span><span class="sep" aria-hidden="true">·</span><span>Desde 8 €</span></p>
+                    <div class="expo__acciones">
+                      <a class="boton boton--primario boton--bloque" href="reserva-fecha.html">Reservar entrada</a>
+                      <a class="boton boton--secundario boton--bloque" href="exposicion.html">Saber más</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="grupo" aria-labelledby="g-proximamente">
+              <div class="grupo__cabecera">
+                <h2 class="t-h4" id="g-proximamente">Próximamente</h2>
+                <p class="t-p c-sec grupo__numero">2 exposiciones</p>
+              </div>
+              <div class="rejilla">
+                <article class="expo" data-grupo="proximamente" data-ciudad="Madrid" data-tipo="Arte digital" data-precio="hasta10">
+                  <a class="expo__imagen relleno" href="exposicion.html" tabindex="-1" aria-hidden="true">Imagen de portada</a>
+                  <div class="expo__contenido">
+                    <div class="expo__meta"><span class="badge badge--info">Próxima</span><span class="expo__tipo">Arte digital</span></div>
+                    <h3 class="expo__titulo t-large"><a href="exposicion.html">Píxel y memoria</a></h3>
+                    <div class="expo__datos">
+                      <button class="expo__fechas" type="button" aria-expanded="true">Desde el 10 jul 2026</button>
+                      <p class="expo__sede t-p">Nave Norte · Madrid</p>
+                    </div>
+                    <p class="expo__planifica"><span>Abre el 10 jul</span><span class="sep" aria-hidden="true">·</span><span>Desde 8 €</span></p>
+                    <div class="expo__acciones">
+                      <a class="boton boton--primario boton--bloque" href="reserva-fecha.html">Reservar entrada</a>
+                      <a class="boton boton--secundario boton--bloque" href="exposicion.html">Saber más</a>
+                    </div>
+                  </div>
+                </article>
+                <article class="expo" data-grupo="proximamente" data-ciudad="Madrid" data-tipo="Fotografía" data-precio="hasta10">
+                  <a class="expo__imagen relleno" href="exposicion.html" tabindex="-1" aria-hidden="true">Imagen de portada</a>
+                  <div class="expo__contenido">
+                    <div class="expo__meta"><span class="badge badge--info">Próxima</span><span class="expo__tipo">Fotografía</span></div>
+                    <h3 class="expo__titulo t-large"><a href="exposicion.html">Archivo vivo</a></h3>
+                    <div class="expo__datos">
+                      <button class="expo__fechas" type="button" aria-expanded="true">Desde el 5 sep 2026</button>
+                      <p class="expo__sede t-p">Galería Central · Madrid</p>
+                    </div>
+                    <p class="expo__planifica"><span>Abre el 5 sep</span><span class="sep" aria-hidden="true">·</span><span>Desde 8 €</span></p>
+                    <div class="expo__acciones">
+                      <a class="boton boton--primario boton--bloque" href="reserva-fecha.html">Reservar entrada</a>
+                      <a class="boton boton--secundario boton--bloque" href="exposicion.html">Saber más</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <div class="aviso" id="sin-resultados" hidden style="flex-direction:column;align-items:flex-start;background:var(--superficie-lienzo)">
+              <p class="t-large">No hay exposiciones con estos filtros</p>
+              <p class="t-p c-sec">Prueba a quitar alguno o bórralos todos para ver todas las exposiciones.</p>
+              <button class="boton boton--outline" type="button" data-borrar-todo>Borrar todo</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Panel de filtros móvil (pantalla completa) -->
+  <div class="filtros-movil" id="filtros-movil" role="dialog" aria-modal="true" aria-label="Filtros">
+    <div class="filtros-movil__cabecera">
+      <span class="t-large">Filtros</span>
+      <button class="boton-icono" type="button" id="cerrar-filtros" aria-label="Cerrar filtros">
+        <img src="assets/icons/close.svg" width="16" height="16" alt="">
+      </button>
+    </div>
+    <div class="filtros-movil__cuerpo"></div>
+    <div class="filtros-movil__pie">
+      <button class="boton boton--primario boton--lg boton--bloque" type="button" id="ver-resultados">Ver 5 resultados</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

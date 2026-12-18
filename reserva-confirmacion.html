@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrada reservada · Reserva de entradas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="confirmacion">
+  <div class="pagina">
+    <div id="nav-compra" data-paso="5"></div>
+
+    <main class="contenido">
+      <div class="paso-actual">
+        <div class="paso-columna">
+          <!-- Móvil: cabecera centrada -->
+          <div class="confirmacion-cabecera">
+            <img class="confirmacion-cabecera__icono" src="assets/icons/ok.svg" width="20" height="20" alt="">
+            <h1 class="t-h4">Entrada reservada</h1>
+            <p class="t-p c-sec">Te hemos enviado la entrada a <span data-estado="email">lucia@correo.es</span>.<br>También la tienes en Mi cuenta › Reservas.</p>
+          </div>
+
+          <!-- Escritorio: aviso de éxito -->
+          <div class="aviso aviso--exito aviso--confirmacion" role="status">
+            <img src="assets/icons/ok.svg" width="20" height="20" alt="">
+            <div class="aviso__contenido">
+              <h2 class="t-large">Entrada reservada</h2>
+              <p class="t-p" data-estado="resumenConfirmacion">«Ciudades invisibles» · domingo 14 jun, 11:00 · 2 entradas. Te hemos enviado la entrada a lucia@correo.es.</p>
+              <div class="aviso__acciones">
+                <a class="boton boton--outline boton--sm" href="#entrada">Ver reserva</a>
+              </div>
+            </div>
+          </div>
+
+          <article class="entrada" id="entrada" aria-label="Entrada">
+            <div class="entrada__datos">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <p class="t-small t-mayus c-sec">Entrada</p>
+                <h2 class="t-large">Ciudades invisibles</h2>
+                <p class="t-muted c-sec">Galería Central · Calle del Prado, 21, Madrid</p>
+              </div>
+              <p class="fila-dato"><span>Fecha</span><span class="t-p" data-estado="fechaSola">Dom 14 jun 2026</span></p>
+              <p class="fila-dato"><span>Hora de entrada</span><span class="t-p" data-estado="horaEntrada">11:00 · válida 30 min</span></p>
+              <p class="fila-dato"><span>Entradas</span><span class="t-p" data-estado="entradas">2 × Reducida</span></p>
+              <hr class="separador">
+              <p class="fila-dato"><span>Localizador</span><span class="t-large">PLV-7K3Q9</span></p>
+            </div>
+            <div class="entrada__corte" aria-hidden="true"></div>
+            <div class="entrada__acceso">
+              <div class="qr" id="qr" role="img" aria-label="Código QR de la entrada PLV-7K3Q9"></div>
+              <p class="t-caption c-sec">Enséñalo en la entrada, en el móvil o impreso.</p>
+              <div class="entrada__botones">
+                <button class="boton boton--outline boton--sm boton--bloque" type="button" id="descargar">Descargar entrada</button>
+                <a class="boton boton--outline boton--sm boton--bloque" id="calendario" href="#" target="_blank" rel="noopener">Añadir a Google Calendar</a>
+              </div>
+            </div>
+          </article>
+
+          <p class="t-p c-sec nota-confirmacion">También la tienes en Mi cuenta › Reservas. Puedes cancelarla gratis hasta 24 h antes.</p>
+
+          <div class="acciones acciones--confirmacion">
+            <a class="boton boton--outline boton--lg boton-como-llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Prado+21+Madrid" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="boton boton--primario boton--lg" href="index.html">Volver a exposiciones</a>
+          </div>
+        </div>
+
+        <aside class="como-llegar" aria-labelledby="como-llegar-titulo">
+          <h2 class="t-large" id="como-llegar-titulo">Cómo llegar</h2>
+          <div class="sede-tarjeta">
+            <div class="sede-tarjeta__mapa relleno">Mapa de ubicación</div>
+            <div class="sede-tarjeta__contenido">
+              <p class="t-large">Galería Central</p>
+              <div class="sede-tarjeta__direccion">
+                <img src="assets/icons/map-pin.svg" width="16" height="16" alt="">
+                <div>
+                  <p class="t-p">Calle del Prado, 21</p>
+                  <p class="t-muted c-sec">28014 Madrid</p>
+                </div>
+              </div>
+              <p class="t-muted c-sec">Metro Antón Martín (L1) · Bus 6, 26, 32</p>
+              <p class="t-small">2 exposiciones abiertas</p>
+              <a class="boton boton--outline boton--bloque" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Prado+21+Madrid" target="_blank" rel="noopener">Abrir en mapas</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

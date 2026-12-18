@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ciudades invisibles · Exposiciones</title>
+  <meta name="description" content="Doce fotógrafos recorren la ciudad de noche. Galería Central, Madrid. Reserva tu entrada.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="ficha">
+  <div class="pagina">
+    <div id="cabecera" data-actual="exposiciones"></div>
+
+    <main class="contenido">
+      <div class="ficha">
+        <div class="ficha__principal">
+          <nav class="migas" aria-label="Breadcrumb">
+            <ol>
+              <li><a class="miga" href="index.html">Inicio</a></li>
+              <li class="migas__intermedia"><a class="miga" href="index.html">Exposiciones</a></li>
+              <li class="migas__colapsada"><a class="miga" href="index.html" aria-label="Exposiciones">…</a></li>
+              <li><span class="miga" aria-current="page">Ciudades invisibles</span></li>
+            </ol>
+          </nav>
+
+          <h1 class="ficha__titulo t-h2">Ciudades invisibles</h1>
+          <p class="ficha__descripcion t-p">Doce fotógrafos recorren la ciudad de noche para retratar lo que no aparece en las guías: portales, cruces vacíos y luces que se apagan.</p>
+
+          <figure class="medio" style="margin:0">
+            <div class="medio__video relleno">
+              <button class="medio__reproducir" type="button" aria-label="Reproducir vídeo del recorrido, 1 minuto 45 segundos">
+                <img src="assets/icons/play.svg" width="24" height="24" alt="">
+              </button>
+              <span class="medio__leyenda t-caption c-sec">Vídeo del recorrido</span>
+              <span class="medio__chip medio__chip--cc" aria-label="Con subtítulos">CC</span>
+              <span class="medio__chip medio__chip--duracion">1:45</span>
+            </div>
+            <figcaption class="medio__pie">
+              <p class="t-p">Vista general de la sala 1</p>
+              <p class="t-muted c-sec">1 de 6 en el recorrido</p>
+            </figcaption>
+          </figure>
+
+          <h2 class="ficha__obras-titulo t-lead">Obras destacadas</h2>
+          <div class="galeria-obras">
+            <article class="obra">
+              <div class="obra__imagen relleno">Imagen de la obra</div>
+              <div class="obra__contenido">
+                <div class="obra__etiquetas"><span class="badge badge--neutro">Fotografía</span><span class="badge badge--marca">Destacada</span></div>
+                <h3 class="obra__titulo t-large">Calle de la Luna, 4 a.m.</h3>
+                <p class="t-p obra__artista">Marta Ibarra</p>
+                <p class="obra__ficha"><span>2024</span><span aria-hidden="true">·</span><span>Impresión giclée sobre papel algodón</span></p>
+                <p class="obra__expo t-small c-sec">En «Ciudades invisibles»</p>
+              </div>
+            </article>
+            <article class="obra">
+              <div class="obra__imagen relleno">Imagen de la obra</div>
+              <div class="obra__contenido">
+                <div class="obra__etiquetas"><span class="badge badge--neutro">Fotografía</span><span class="badge badge--marca">Destacada</span></div>
+                <h3 class="obra__titulo t-large">Portal 17</h3>
+                <p class="t-p obra__artista">Iker Sanz</p>
+                <p class="obra__ficha"><span>2024</span><span aria-hidden="true">·</span><span>Impresión giclée sobre papel algodón</span></p>
+                <p class="obra__expo t-small c-sec">En «Ciudades invisibles»</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="ficha__lateral" aria-labelledby="planifica-titulo">
+          <div class="planifica">
+            <h2 class="t-large" id="planifica-titulo">Planifica tu visita</h2>
+            <div class="horario">
+              <img src="assets/icons/indicador-abierto.svg" width="8" height="8" alt="">
+              <span class="t-small">Abierto ahora</span>
+              <span class="t-muted c-sec" aria-hidden="true">·</span>
+              <span class="t-muted c-sec">Hoy 10:00 – 20:00</span>
+            </div>
+            <div class="sede-compacta">
+              <img src="assets/icons/map-pin.svg" width="16" height="16" alt="">
+              <div class="sede-compacta__texto">
+                <p class="t-small">Galería Central</p>
+                <p class="t-muted c-sec">Calle del Prado, 21 · 28014 Madrid</p>
+              </div>
+            </div>
+            <h3 class="t-small t-mayus c-sec">Entradas</h3>
+            <div>
+              <p class="tarifa-linea"><span class="t-p">General</span><span class="t-small">8 €</span></p>
+              <p class="tarifa-linea"><span class="t-p">Reducida</span><span class="t-small">5 €</span></p>
+              <p class="tarifa-linea"><span class="t-p">Menores de 12</span><span class="t-small">Gratis</span></p>
+            </div>
+            <a class="boton boton--primario boton--bloque" href="reserva-fecha.html">Reservar entrada</a>
+          </div>
+        </aside>
+
+        <!-- Reserva condensada (barra inferior en móvil) -->
+        <div class="reserva-condensada">
+          <span class="t-muted c-sec">Desde</span>
+          <span class="reserva-condensada__total t-large">8 €</span>
+          <a class="boton boton--primario" href="reserva-fecha.html">Reservar entrada</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
