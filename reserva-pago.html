@@ -24,12 +24,22 @@
             <div class="progreso-movil__barra" aria-hidden="true"><span class="is-hecho"></span><span class="is-hecho"></span><span class="is-hecho"></span><span class="is-actual"></span></div>
           </div>
 
+          <!-- Resumen plegable de la reserva (móvil) -->
+          <div class="resumen-plegable" aria-label="Tu reserva">
+            <div class="resumen-plegable__textos">
+              <p class="t-lead">Ciudades invisibles</p>
+              <p class="t-muted c-sec" data-estado="resumenPlegable">Dom 14 jun · 11:00 · 2 × Reducida · 10 €</p>
+            </div>
+            <a class="boton boton--ghost boton--sm" href="reserva-entradas.html">Cambiar</a>
+          </div>
+
           <!-- 05b · Pago rechazado -->
           <div class="aviso aviso--error" id="aviso-rechazo" role="alert" hidden>
             <img src="assets/icons/error.svg" width="20" height="20" alt="">
             <div class="aviso__contenido">
               <p class="t-large">No se ha podido completar el pago</p>
               <p class="t-p">No se ha hecho ningún cargo. Tus entradas siguen reservadas<span class="solo-escritorio"> para ti durante</span> 15 minutos.</p>
+              <p class="t-small-activo" id="cuenta-atras" role="timer">Te quedan 15:00 para pagar</p>
               <div class="aviso__acciones">
                 <button class="boton boton--primario boton--sm" type="button" id="reintentar">Reintentar</button>
                 <button class="boton boton--ghost boton--sm" type="button" id="cambiar-metodo">Cambiar método de pago</button>
@@ -37,7 +47,7 @@
             </div>
           </div>
 
-          <h1 class="t-h4 paso-titulo">Tus datos y el pago</h1>
+          <h1 class="t-h4 paso-titulo">Datos y pago</h1>
           <p class="t-p c-sec">Te enviaremos la entrada a este email.<span class="nota-pago-escritorio"> No hace falta un nombre por cada entrada.</span></p>
 
           <div class="campo">
@@ -84,8 +94,8 @@
             </div>
           </fieldset>
 
-          <p class="t-muted c-sec solo-escritorio">Escribirás los datos de la tarjeta en la pasarela segura de tu banco: la plataforma no los ve ni los guarda. Puedes cancelar gratis hasta 24 h antes de la visita.</p>
-          <p class="t-muted c-sec solo-movil">Escribirás la tarjeta en la pasarela segura de tu banco: la plataforma no guarda sus datos.</p>
+          <p class="t-small c-pri garantia-pago solo-escritorio">Pago seguro: escribes la tarjeta en la pasarela de tu banco y la plataforma no la ve ni la guarda. Cancelación gratis hasta 24 h antes de la visita.</p>
+          <p class="t-small c-pri garantia-pago solo-movil">Pago seguro en la pasarela de tu banco · cancelación gratis hasta 24 h antes.</p>
 
           <div class="acciones acciones--paso">
             <a class="boton boton--outline" href="reserva-entradas.html">Volver</a>
@@ -102,7 +112,7 @@
         <aside class="resumen" aria-label="Resumen de la reserva">
           <div class="resumen__cabecera">
             <h2 class="t-large">Ciudades invisibles</h2>
-            <span class="badge badge--info">Iniciada</span>
+            <span class="badge badge--info">Sin pagar</span>
           </div>
           <p class="fila-dato"><span>Fecha</span><span class="t-p" data-estado="fecha">Dom 14 jun 2026 · 11:00</span></p>
           <p class="fila-dato"><span>Entradas</span><span class="t-p" data-estado="entradasPrecio">2 × Reducida (5 €)</span></p>

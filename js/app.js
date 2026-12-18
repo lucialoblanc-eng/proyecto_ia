@@ -186,7 +186,7 @@
       { etiqueta: "Exposición", detalle: "Ciudades invisibles" },
       { etiqueta: "Fecha y hora", detalle: `${fechaCorta()} · ${estado.hora}` },
       { etiqueta: "Entradas", detalle: textoEntradas() },
-      { etiqueta: "Pago y confirmación", detalle: paso === 5 ? `Pagado · ${total()} €` : "" },
+      { etiqueta: "Datos y pago", detalle: paso === 5 ? `Pagado · ${total()} €` : "" },
     ];
     const html = pasos.map((p, i) => {
       const n = i + 1;
@@ -263,6 +263,7 @@
       email: estado.email,
       contexto: `Ciudades invisibles · ${fechaCorta()} · ${estado.hora} · Galería Central`,
       contextoCorto: `Ciudades invisibles · ${fechaCorta()} · ${estado.hora}`,
+      resumenPlegable: `${fechaCorta()} · ${estado.hora} · ${textoEntradas()} · ${total()} €`,
       resumenConfirmacion: `«Ciudades invisibles» · ${DIAS_LARGO[diaSemana(estado.dia)]} ${estado.dia} jun, ${estado.hora} · ${estado.cantidad} ${estado.cantidad === 1 ? "entrada" : "entradas"}. Te hemos enviado la entrada a ${estado.email}.`,
     };
     $$("[data-estado]").forEach((el) => {
@@ -382,6 +383,13 @@
     botonFiltros.addEventListener("click", abrirFiltros);
     $("#cerrar-filtros").addEventListener("click", cerrarFiltros);
     $("#ver-resultados").addEventListener("click", cerrarFiltros);
+
+    // Exposiciones que aún no han abierto: «Avisarme cuando abra»
+    $$("[data-avisar]").forEach((b) => b.addEventListener("click", () => {
+      const activo = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(activo));
+      b.textContent = activo ? "Te avisaremos ✓" : "Avisarme cuando abra";
+    }));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && movilPanel.classList.contains("is-open")) cerrarFiltros();
     });
@@ -441,7 +449,7 @@
         ? `<img class="dia__punto" src="${ICONOS}inauguracion.svg" width="4" height="4" alt="">` : "";
       const etiqueta = `${mayus(DIAS_LARGO[diaSemana(d)])} ${d} de junio${d === HOY ? ", hoy" : ""}${INAUGURACIONES.includes(d) ? ", inaugura una exposición" : ""}`;
       return `<button type="button" class="${clases.join(" ")}" data-dia="${d}" aria-label="${etiqueta}"
-        aria-pressed="${d === estado.dia}" ${pasado ? "disabled" : ""}><span>${d}</span>${punto}</button>`;
+        aria-pressed="${d === estado.dia}" ${pasado ? "disabled" : ""}><span>${d}</span>${punto}${d === HOY ? '<span class="dia__hoy" aria-hidden="true">Hoy</span>' : ""}</button>`;
     }
 
     /* Mes completo (escritorio) y pista de semanas con scroll horizontal (móvil).
@@ -604,7 +612,21 @@
       $("#error-tarjeta").hidden = !activo;
     }
     marcarRechazo(rechazado);
-    if (rechazado) document.title = "No se ha podido completar el pago · Reserva";
+    if (rechazado) {
+      document.title = "No se ha podido completar el pago · Reserva";
+      // Cuenta atrás real de los 15 minutos que se guardan las entradas
+      const reloj = $("#cuenta-atras");
+      let quedan = 15 * 60;
+      const pintarReloj = () => {
+        const m = Math.floor(quedan / 60);
+        const s = String(quedan % 60).padStart(2, "0");
+        reloj.textContent = quedan > 0
+          ? `Te quedan ${m}:${s} para pagar`
+          : "Se ha acabado el tiempo: vuelve a elegir la hora para reservar.";
+      };
+      pintarReloj();
+      const intervalo = setInterval(() => { quedan--; pintarReloj(); if (quedan <= 0) clearInterval(intervalo); }, 1000);
+    }
 
     $$('input[name="metodo"]').forEach((i) => i.addEventListener("change", () => {
       estado.metodo = i.value;
