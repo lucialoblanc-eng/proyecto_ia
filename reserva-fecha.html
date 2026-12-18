@@ -30,7 +30,16 @@
           <div class="dia-y-hora">
             <div style="display:flex;flex-direction:column;gap:12px">
               <!-- Semana (móvil) -->
-              <div class="semana-movil" id="semana-movil" role="group" aria-label="Días de esta semana"></div>
+              <div class="semana-movil" id="semana-movil">
+                <div class="mes__cabecera">
+                  <button class="boton boton--ghost boton--sm" type="button" id="semana-anterior" aria-label="Semana anterior" aria-controls="pista-semanas">‹</button>
+                  <h2 class="t-lead">Junio 2026</h2>
+                  <button class="boton boton--ghost boton--sm" type="button" id="semana-siguiente" aria-label="Semana siguiente" aria-controls="pista-semanas">›</button>
+                </div>
+                <p class="sr-only" id="semana-rango" aria-live="polite"></p>
+                <div class="semana-movil__letras" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+                <div class="semana-movil__pista" id="pista-semanas" tabindex="0" aria-label="Días de junio, desliza para cambiar de semana"></div>
+              </div>
 
               <!-- Mes completo -->
               <div class="mes" role="group" aria-labelledby="mes-titulo">
@@ -50,7 +59,7 @@
               <h2 class="t-large horas__titulo" id="titulo-horas">Domingo 14 de junio · horas de entrada</h2>
               <div class="franjas" id="franjas" role="group" aria-labelledby="titulo-horas"></div>
               <button class="boton boton--ghost ver-tarde" type="button" id="ver-tarde" aria-expanded="false">Ver horas de la tarde</button>
-              <p class="t-muted c-sec">Cada entrada da acceso durante 30 minutos desde la hora elegida; dentro puedes quedarte lo que quieras. Las horas tachadas están completas.</p>
+              <p class="t-muted c-sec">Cada entrada da acceso durante 30 minutos desde la hora elegida<span class="solo-escritorio">; dentro puedes quedarte lo que quieras. Las horas tachadas están completas</span>.</p>
             </div>
           </div>
 

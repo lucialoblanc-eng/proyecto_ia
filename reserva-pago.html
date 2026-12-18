@@ -29,7 +29,7 @@
             <img src="assets/icons/error.svg" width="20" height="20" alt="">
             <div class="aviso__contenido">
               <p class="t-large">No se ha podido completar el pago</p>
-              <p class="t-p">No se ha hecho ningún cargo. Tus entradas siguen reservadas para ti durante 15 minutos.</p>
+              <p class="t-p">No se ha hecho ningún cargo. Tus entradas siguen reservadas<span class="solo-escritorio"> para ti durante</span> 15 minutos.</p>
               <div class="aviso__acciones">
                 <button class="boton boton--primario boton--sm" type="button" id="reintentar">Reintentar</button>
                 <button class="boton boton--ghost boton--sm" type="button" id="cambiar-metodo">Cambiar método de pago</button>
@@ -84,7 +84,8 @@
             </div>
           </fieldset>
 
-          <p class="t-muted c-sec">Escribirás los datos de la tarjeta en la pasarela segura de tu banco: la plataforma no los ve ni los guarda. Puedes cancelar gratis hasta 24 h antes de la visita.</p>
+          <p class="t-muted c-sec solo-escritorio">Escribirás los datos de la tarjeta en la pasarela segura de tu banco: la plataforma no los ve ni los guarda. Puedes cancelar gratis hasta 24 h antes de la visita.</p>
+          <p class="t-muted c-sec solo-movil">Escribirás la tarjeta en la pasarela segura de tu banco: la plataforma no guarda sus datos.</p>
 
           <div class="acciones acciones--paso">
             <a class="boton boton--outline" href="reserva-entradas.html">Volver</a>

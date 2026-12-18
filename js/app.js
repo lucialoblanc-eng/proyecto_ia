@@ -186,7 +186,7 @@
       { etiqueta: "Exposición", detalle: "Ciudades invisibles" },
       { etiqueta: "Fecha y hora", detalle: `${fechaCorta()} · ${estado.hora}` },
       { etiqueta: "Entradas", detalle: textoEntradas() },
-      { etiqueta: "Pago y confirmación", detalle: paso === 5 ? "Pagado" : "" },
+      { etiqueta: "Pago y confirmación", detalle: paso === 5 ? `Pagado · ${total()} €` : "" },
     ];
     const html = pasos.map((p, i) => {
       const n = i + 1;
@@ -222,9 +222,10 @@
     document.body.insertAdjacentHTML("beforeend", `
       <div class="dialogo-fondo" id="dialogo-cancelar">
         <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+          <span class="dialogo__tirador" aria-hidden="true"></span>
           <button class="dialogo__cerrar" type="button" data-cerrar-dialogo aria-label="Cerrar">✕</button>
-          <h2 class="dialogo__titulo t-large" id="dialogo-titulo">¿Seguro que quiere cancelar su compra?</h2>
-          <p class="t-p c-sec" id="dialogo-texto">Perderás la fecha, la hora y las entradas que has elegido.</p>
+          <h2 class="dialogo__titulo t-h4" id="dialogo-titulo">¿Seguro que quiere cancelar su compra?</h2>
+          <p class="t-p c-sec" id="dialogo-texto">Si sale ahora, se liberan las entradas que tenía reservadas y no se le cobrará nada.</p>
           <div class="dialogo__acciones">
             <a class="boton boton--outline" href="exposicion.html">Sí, quiero cancelar mi compra</a>
             <button class="boton boton--primario" type="button" data-cerrar-dialogo>No, continuar con la compra</button>
@@ -443,12 +444,48 @@
         aria-pressed="${d === estado.dia}" ${pasado ? "disabled" : ""}><span>${d}</span>${punto}</button>`;
     }
 
+    /* Mes completo (escritorio) y pista de semanas con scroll horizontal (móvil).
+       Se pintan una vez; al elegir día solo se actualiza aria-pressed, para no
+       perder la posición del scroll. */
+    const pista = $("#pista-semanas");
+    const NUM_SEMANAS = Math.ceil(DIAS_MES / 7);
+    dias.innerHTML = Array.from({ length: DIAS_MES }, (_, i) => botonDia(i + 1)).join("");
+    pista.innerHTML = Array.from({ length: NUM_SEMANAS }, (_, s) => {
+      const celdas = Array.from({ length: 7 }, (_, i) => {
+        const d = s * 7 + i + 1;
+        if (d <= DIAS_MES) return botonDia(d);
+        const julio = d - DIAS_MES; // la exposición cierra el 30 jun
+        return `<button type="button" class="dia dia--fuera" disabled
+          aria-label="${mayus(DIAS_LARGO[i])} ${julio} de julio, la exposición ya ha cerrado"><span>${julio}</span></button>`;
+      }).join("");
+      const ini = s * 7 + 1;
+      const fin = Math.min(ini + 6, DIAS_MES);
+      return `<div class="semana-movil__semana" role="group" aria-label="Semana del ${ini} al ${fin} de junio">${celdas}</div>`;
+    }).join("");
+
+    const anterior = $("#semana-anterior");
+    const siguiente = $("#semana-siguiente");
+    const semanaVisible = () => Math.round(pista.scrollLeft / pista.clientWidth);
+    function actualizarFlechas() {
+      const i = semanaVisible();
+      anterior.disabled = i <= 0;
+      siguiente.disabled = i >= NUM_SEMANAS - 1;
+      const ini = i * 7 + 1;
+      $("#semana-rango").textContent = `Semana del ${ini} al ${Math.min(ini + 6, DIAS_MES)} de junio`;
+    }
+    function irASemana(i, suave) {
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: suave ? "smooth" : "auto" });
+    }
+    anterior.addEventListener("click", () => irASemana(semanaVisible() - 1, true));
+    siguiente.addEventListener("click", () => irASemana(semanaVisible() + 1, true));
+    let espera;
+    pista.addEventListener("scroll", () => { clearTimeout(espera); espera = setTimeout(actualizarFlechas, 80); });
+    const centrarSeleccion = () => { irASemana(Math.floor((estado.dia - 1) / 7), false); actualizarFlechas(); };
+    window.addEventListener("resize", centrarSeleccion);
+    requestAnimationFrame(centrarSeleccion);
+
     function pintar() {
-      dias.innerHTML = Array.from({ length: DIAS_MES }, (_, i) => botonDia(i + 1)).join("");
-      const lunes = estado.dia - diaSemana(estado.dia);
-      const semanaDias = Array.from({ length: 7 }, (_, i) => lunes + i).filter((d) => d >= 1 && d <= DIAS_MES);
-      semana.innerHTML = DIAS_LETRA.map((l) => `<span aria-hidden="true">${l}</span>`).join("")
-        + semanaDias.map(botonDia).join("");
+      $$("[data-dia]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.dia) === estado.dia)));
 
       const f = franjaActual();
       if (!f || f.plazas === 0) estado.hora = FRANJAS.find((x) => x.plazas > 0).hora;
@@ -491,6 +528,7 @@
       const mes = $(".mes");
       const abierto = mes.classList.toggle("is-expandido");
       semana.hidden = abierto;
+      if (!abierto) centrarSeleccion();
       e.currentTarget.textContent = abierto ? "Ver solo esta semana" : "Ver mes completo";
       e.currentTarget.setAttribute("aria-expanded", String(abierto));
     });

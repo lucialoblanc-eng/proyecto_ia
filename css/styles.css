@@ -418,10 +418,13 @@ a.miga:focus-visible { outline: none; background: var(--accion-primaria); color:
 .dia:disabled { color: var(--texto-secundario); cursor: default; }
 .dia:not(:disabled):hover { background: var(--superficie-lienzo); }
 .dia--hoy { box-shadow: inset 0 0 0 1px var(--borde-marca); }
-.dia[aria-pressed="true"] { background: var(--marca-principal); }
+.dia[aria-pressed="true"], .dia[aria-pressed="true"]:not(:disabled):hover { background: var(--marca-principal); }
 .dia__punto { width: 4px; height: 4px; }
 .mes__leyenda { display: flex; gap: var(--m); padding-top: var(--xs); font-size: var(--t-muted); line-height: 1.5; color: var(--texto-secundario); white-space: nowrap; }
 .semana-movil { display: none; }
+.solo-movil { display: none; }
+.dia--fuera { opacity: .45; }
+.dialogo__tirador { display: none; }
 .ver-mes { display: none; }
 
 .horas { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--m); }
@@ -435,7 +438,7 @@ a.miga:focus-visible { outline: none; background: var(--accion-primaria); color:
 .franja__plazas { font-size: var(--t-muted); line-height: 1.5; color: var(--texto-secundario); }
 .franja--pocas .franja__plazas { color: var(--texto-principal); }
 .franja:not(:disabled):hover { background: var(--superficie-lienzo); }
-.franja[aria-pressed="true"] { background: var(--seleccion-fondo); box-shadow: inset 0 0 0 2px var(--seleccion-borde); }
+.franja[aria-pressed="true"], .franja[aria-pressed="true"]:not(:disabled):hover { background: var(--seleccion-fondo); box-shadow: inset 0 0 0 2px var(--seleccion-borde); }
 .franja:disabled { background: var(--superficie-apagada); color: var(--texto-secundario); cursor: not-allowed; }
 .franja:disabled .franja__hora { text-decoration: line-through; }
 .ver-tarde { display: none; }
@@ -525,7 +528,7 @@ a.miga:focus-visible { outline: none; background: var(--accion-primaria); color:
 
 /* Diálogo de confirmación (fundido de 200 ms) */
 .dialogo-fondo {
-  position: fixed; inset: 0; z-index: 60; background: rgba(18, 18, 18, .48);
+  position: fixed; inset: 0; z-index: 60; background: rgba(18, 18, 18, .4);
   display: flex; align-items: center; justify-content: center; padding: var(--m);
   opacity: 0; visibility: hidden; transition: opacity var(--fundido), visibility var(--fundido);
 }
@@ -588,11 +591,23 @@ a.miga:focus-visible { outline: none; background: var(--accion-primaria); color:
   .paso-columna > .t-h4.paso-titulo { display: none; }
   .resumen { display: none; }
   .acciones--paso { display: none; }
-  .dia-y-hora { flex-direction: column; gap: var(--m); }
+  .dia-y-hora { flex-direction: column; gap: var(--m); align-items: stretch; }
+  .dia-y-hora > * { min-width: 0; }
   .mes { display: none; }
   .mes.is-expandido { display: flex; border: 0; padding: 0; }
-  .semana-movil { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; justify-items: center; }
-  .semana-movil span { font-size: var(--t-muted); color: var(--texto-secundario); line-height: 1.5; }
+  /* Semanas con scroll horizontal: una semana por «página», con ajuste */
+  .semana-movil { display: flex; flex-direction: column; gap: var(--xs); }
+  .semana-movil__letras, .semana-movil__semana { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
+  .semana-movil__letras span { font-size: var(--t-muted); color: var(--texto-secundario); line-height: 1.5; }
+  .semana-movil__pista {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .semana-movil__pista::-webkit-scrollbar { display: none; }
+  .semana-movil__semana { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .solo-escritorio { display: none; }
+  p.solo-movil { display: block; }
+  .dialogo__tirador { display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--borde-sutil); margin: 0 auto var(--xs); }
   .ver-mes, .ver-tarde { display: inline-flex; align-self: flex-start; }
   .horas__titulo { font-size: var(--t-h4); }
   .franjas { display: grid; grid-template-columns: repeat(3, 1fr); }
