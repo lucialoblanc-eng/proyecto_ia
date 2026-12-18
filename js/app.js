@@ -87,11 +87,12 @@
         ? `<li><a class="nav-item" href="${s.href}"${cur}>${interior}</a></li>`
         : `<li><span class="nav-item nav-item--sin-enlace"${cur} title="Próximamente">${interior}</span></li>`;
     };
+    const chevron = `<img class="menu-movil__chevron" src="${ICONOS}chevron-right.svg" width="20" height="20" alt="">`;
     const itemMovil = (s) => {
       const cur = s.id === actual ? ' aria-current="page"' : "";
       return s.href
-        ? `<li><a class="menu-movil__seccion" href="${s.href}"${cur}>${s.nombre}</a></li>`
-        : `<li><span class="menu-movil__seccion menu-movil__seccion--sin-enlace"${cur}>${s.nombre}</span></li>`;
+        ? `<li><a class="menu-movil__seccion" href="${s.href}"${cur}><span>${s.nombre}</span>${chevron}</a></li>`
+        : `<li><span class="menu-movil__seccion menu-movil__seccion--sin-enlace"${cur}><span>${s.nombre}</span>${chevron}</span></li>`;
     };
     const seccionesMovil = SECCIONES.concat([{ id: "planifica", nombre: "Planifica tu visita" }]);
 
@@ -123,26 +124,32 @@
         </div>
       </header>
       <div class="menu-movil" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
-        <div class="cabecera-movil__barra">
-          <a class="logo" href="index.html" aria-label="Inicio">LOGOTIPO</a>
-          <button class="boton-icono" type="button" id="cerrar-menu" aria-label="Cerrar menú">
-            <img src="${ICONOS}close.svg" width="16" height="16" alt="">
-          </button>
-        </div>
-        <div class="menu-movil__cuerpo">
+        <div class="menu-movil__panel">
+          <div class="cabecera-movil__barra">
+            <a class="logo" href="index.html" aria-label="Inicio">LOGOTIPO</a>
+            <div style="display:flex">
+              <span class="boton-icono" role="img" aria-label="Buscar"><img src="${ICONOS}search-movil.svg" width="24" height="24" alt=""></span>
+              <span class="boton-icono" role="img" aria-label="Mi cuenta"><img src="${ICONOS}mi-cuenta.svg" width="24" height="24" alt=""></span>
+              <button class="boton-icono" type="button" id="cerrar-menu" aria-label="Cerrar menú">
+                <img src="${ICONOS}close-24.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
           <nav aria-label="Secciones"><ul class="menu-movil__secciones">${seccionesMovil.map(itemMovil).join("")}</ul></nav>
-          <div class="menu-movil__cuenta">
-            <span class="menu-movil__cuenta-item t-lead">Mi cuenta</span>
-            <span class="menu-movil__cuenta-item t-p">Visitas, reseñas y amigos</span>
-            <span class="menu-movil__cuenta-item t-lead">Mensajes <span class="contador" aria-label="2 sin leer">2</span></span>
-          </div>
-        </div>
-        <div class="menu-movil__pie">
-          <div class="horario">
-            <img src="${ICONOS}indicador-abierto.svg" width="8" height="8" alt="">
-            <span class="t-small">Abierto ahora</span><span class="t-muted c-sec">·</span><span class="t-muted c-sec">Hoy 10:00 – 20:00</span>
-          </div>
-          <a class="boton boton--primario boton--lg boton--bloque" href="reserva-fecha.html">Reservar entrada</a>
+          <ul class="menu-movil__cuenta" aria-label="Tu cuenta">
+            <li><span class="menu-movil__cuenta-item">
+              <span class="menu-movil__etiqueta">
+                <span class="avatar avatar--s" aria-hidden="true">LC</span>
+                <span class="menu-movil__textos"><span class="menu-movil__titulo">Mi cuenta</span><span class="t-muted c-sec">Visitas, reseñas y amigos</span></span>
+              </span>${chevron}
+            </span></li>
+            <li><span class="menu-movil__cuenta-item">
+              <span class="menu-movil__etiqueta">
+                <img src="${ICONOS}mensajes.svg" width="24" height="24" alt="">
+                <span class="menu-movil__textos"><span class="menu-movil__titulo">Mensajes</span><span class="t-muted c-sec">2 sin leer</span></span>
+              </span>${chevron}
+            </span></li>
+          </ul>
         </div>
       </div>`;
 
@@ -162,6 +169,7 @@
       cerrar.focus();
     });
     cerrar.addEventListener("click", cerrarMenu);
+    menu.addEventListener("click", (e) => { if (e.target === menu) cerrarMenu(); });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menu.classList.contains("is-open")) cerrarMenu();
     });
